@@ -1,0 +1,36 @@
+<div class="admin-container">
+      <header>
+        <h1>Painel do Professor</h1>
+        <button (click)="logout()">Sair</button>
+      </header>
+
+      <section class="stats">
+        <div class="stat-card">
+          <h3>Total de Alunos Presentes</h3>
+          <p class="count">{{ lista().length }}</p>
+        </div>
+      </section>
+
+      <table class="chamada-table">
+        <thead>
+          <tr>
+            <th>Aluno</th>
+            <th>Data</th>
+            <th>Horário</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of lista(); track item.alunoId) {
+            <tr>
+              <td>{{ item.nome }}</td>
+              <td>{{ item.data }}</td>
+              <td>{{ item.horario }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="3">Nenhum aluno registrou presença ainda.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>

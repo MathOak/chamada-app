@@ -1,0 +1,42 @@
+.admin-container {
+  padding: 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 1rem;
+}
+.stats {
+  margin: 2rem 0;
+}
+.stat-card {
+  background: #007bff;
+  color: white;
+  padding: 1rem;
+  border-radius: 8px;
+  width: fit-content;
+}
+.count {
+  font-size: 2rem;
+  font-weight: bold;
+  margin: 0;
+}
+.chamada-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  background: white;
+}
+.chamada-table th,
+.chamada-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+.chamada-table th {
+  background: #f8f9fa;
+}
