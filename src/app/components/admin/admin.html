@@ -7,7 +7,7 @@
       <section class="stats">
         <div class="stat-card">
           <h3>Total de Alunos Presentes</h3>
-          <p class="count">{{ lista().length }}</p>
+          <p class="count">{{ totalPresentes() }}</p>
         </div>
       </section>
 
@@ -20,7 +20,7 @@
           </tr>
         </thead>
         <tbody>
-          @for (item of lista(); track item.alunoId) {
+          @for (item of lista(); track item.alunoId + '-' + item.dataKey) {
             <tr>
               <td>{{ item.nome }}</td>
               <td>{{ item.data }}</td>

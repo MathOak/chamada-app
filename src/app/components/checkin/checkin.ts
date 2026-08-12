@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
-import { PresencaService } from '../../services/presence/presence.service';
+import { PresencaService, RegistroStatus } from '../../services/presence/presence.service';
 import { AuthService } from '../../services/auth/auth.service';
 
 @Component({
@@ -13,12 +13,13 @@ import { AuthService } from '../../services/auth/auth.service';
 export class CheckinComponent {
   private authService = inject(AuthService); // Injeta diretamente
   private presencaService = inject(PresencaService);
+  statusRegistro: RegistroStatus | null = null;
 
   user = this.authService.currentUser;
 
-  // Verifica se este aluno logado já está na lista do service
+  // Verifica se este aluno logado ja registrou no dia atual.
   meuCheckin = computed(() =>
-    this.presencaService.listaPresenca().find(p => p.alunoId === this.user()?.id)
+    this.presencaService.listaDoDia().find((p) => p.alunoId === this.user()?.id)
   );
 
   jaFezCheckin = computed(() => !!this.meuCheckin());
@@ -26,7 +27,7 @@ export class CheckinComponent {
 
 
   fazerCheckin() {
-    this.presencaService.registrar(this.user());
+    this.statusRegistro = this.presencaService.registrar(this.user());
   }
 
   logout() {

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { AuthService } from '../../services/auth/auth.service';
 import { PresencaService } from '../../services/presence/presence.service';
 
@@ -14,7 +14,8 @@ export class AdminComponent {
   private authService = inject(AuthService); // Injeta diretamente
   private presencaService = inject(PresencaService);
 
-  lista = this.presencaService.listaPresenca;
+  lista = computed(() => this.presencaService.listaDoDia());
+  totalPresentes = computed(() => this.lista().length);
 
   logout() {
     this.authService.logout();

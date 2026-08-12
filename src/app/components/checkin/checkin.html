@@ -5,12 +5,19 @@
         <div class="card">
           <p>A aula já começou. Registre sua presença abaixo:</p>
           <button (click)="fazerCheckin()" class="btn-checkin">Confirmar Presença</button>
+          @if (statusRegistro === 'invalido') {
+            <small>Não foi possível registrar presença para este perfil.</small>
+          }
         </div>
       } @else {
         <div class="card success">
           <p>✅ Sua presença foi registrada com sucesso!</p>
           <small>Horário: {{ meuCheckin()?.horario }}</small>
         </div>
+      }
+
+      @if (statusRegistro === 'duplicado') {
+        <small>Você já registrou presença hoje.</small>
       }
 
       <button (click)="logout()" class="btn-link">Sair</button>
